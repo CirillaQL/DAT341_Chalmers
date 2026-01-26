@@ -273,12 +273,14 @@ if __name__ == '__main__':
     print(f"Test Set Accuracy with max_depth={best_depth}: {test_accuracy:.4f}")
 
     # Draw a tree with a smaller depth for illustration
-    print("\nVisualizing a tree with max_depth=3...")
-    viz_clf = TreeClassifier(max_depth=3)
+    print("\nVisualizing a tree with max_depth=13...")
+    viz_clf = TreeClassifier(max_depth=13)
     viz_clf.fit(Xtrain, Ytrain)
     graph = viz_clf.draw_tree()
     # To view the graph, you would typically render it. 
     # Since this is a script, we'll print the source or you can save it.
-    # graph.render('ctg_tree_depth_3', view=True) 
-    print("Tree source (Graphviz format):")
-    print(graph.source[:500] + "...") # Print first 500 chars to avoid cluttering output
+    graph.format = 'png'
+    graph.render('ctg_tree_depth_13', view=False) 
+    print("Tree saved to ctg_tree_depth_13.png")
+    # print("Tree source (Graphviz format):")
+    # print(graph.source[:500] + "...") # Print first 500 chars to avoid cluttering output
